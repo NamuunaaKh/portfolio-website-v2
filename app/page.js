@@ -1,65 +1,103 @@
-import Image from "next/image";
+"use client";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <main className="h-screen overflow-hidden bg-[#f8f7f4]">
+
+      {/* HERO GRID */}
+      <div className="grid grid-cols-2 h-full">
+
+        {/* LEFT */}
+        <div className="flex flex-col justify-center px-12 pt-16 pb-16 relative">
+
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 border border-[#e8e7e3] rounded-full px-4 py-1.5 mb-10 w-fit">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0e0e0e]" />
+            <span className="text-[0.68rem] tracking-[0.1em] uppercase text-[#9a9a97]">
+              Open to opportunities
+            </span>
+          </div>
+
+          {/* Headline */}
+          <h1 className="font-serif text-[clamp(2.6rem,4.5vw,4.4rem)] leading-[1.05] tracking-tight mb-6">
+            CS. Business.<br />
+            <em className="text-[#9a9a97]">Fashion.</em><br />
+            Somewhere in between.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          {/* Subtext */}
+          <p className="text-[0.88rem] font-light text-[#9a9a97] leading-relaxed max-w-sm mb-10">
+            Building things. Questioning things.{" "}
+            <span className="text-[#0e0e0e] font-medium">Figuring it out.</span>
           </p>
+
+          {/* CTAs */}
+          <div className="flex items-center gap-6 mb-12">
+            <a
+              href="/projects"
+              className="bg-[#0e0e0e] text-[#f8f7f4] rounded-full px-8 py-3.5 text-[0.8rem] font-medium tracking-wide hover:opacity-80 hover:-translate-y-px transition-all duration-200"
+            >
+              View My Work
+            </a>
+            <a
+              href="/contact"
+              className="text-[0.8rem] text-[#9a9a97] border-b border-[#e8e7e3] pb-0.5 hover:text-[#0e0e0e] hover:border-[#0e0e0e] transition-all duration-200"
+            >
+              Get in touch →
+            </a>
+          </div>
+
+          {/* Stats */}
+          <div className="flex gap-10">
+            {[
+              { label: "Major", value: "CS + Business" },
+              { label: "Year", value: "Senior" },
+              { label: "Passion", value: "Fashion & Tech" },
+            ].map(({ label, value }) => (
+              <div key={label} className="flex flex-col gap-1">
+                <span className="text-[0.62rem] tracking-[0.12em] uppercase text-[#9a9a97]">
+                  {label}
+                </span>
+                <span className="text-[0.85rem] font-medium text-[#0e0e0e]">
+                  {value}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* RIGHT — Photo */}
+        <div className="relative">
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="w-full h-full bg-gradient-to-br from-[#d4d2cc] via-[#b8b5ae] to-[#9a9893]" />
+          </div>
+
+          {/* Floating card */}
+          <div className="absolute bottom-16 left-[-36px] bg-[#f8f7f4]/95 backdrop-blur-md rounded-2xl px-5 py-3 shadow-xl min-w-[240px]">
+            {[
+              { icon: "🎓", main: "Senior, Class of 2026", sub: "Computer Science & Business" },
+              { icon: "✦", main: "Interested in Fashion Tech", sub: "Where style meets systems" },
+            ].map(({ icon, main, sub }, i) => (
+              <div
+                key={main}
+                className={`flex items-center gap-3 py-2.5 ${i !== 0 ? "border-t border-[#e8e7e3]" : ""}`}
+              >
+                <div
+                  className="w-8 h-8 rounded-lg bg-[#e8e7e3] flex items-center justify-center text-sm flex-shrink-0"
+                  style={{ fontFamily: "'Apple Color Emoji', 'Segoe UI Emoji', sans-serif" }}
+                >
+                  {icon}
+                </div>
+                <div>
+                  <p className="text-[0.8rem] font-medium text-[#0e0e0e] leading-tight">{main}</p>
+                  <p className="text-[0.68rem] text-[#9a9a97]">{sub}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+
+      </div>
+    </main>
   );
 }
